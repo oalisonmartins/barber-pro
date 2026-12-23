@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  experimental: {
+    agentUpgrade: false,
+  },
   agentRules: false,
   allowedDevOrigins: ["192.168.1.8"],
 };
