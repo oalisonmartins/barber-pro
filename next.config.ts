@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  agentRules: false,
+  allowedDevOrigins: ["192.168.1.8"],
 };
 
 export default nextConfig;
