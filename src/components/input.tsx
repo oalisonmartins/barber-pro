@@ -6,66 +6,35 @@ import { Input as ShadcnInput } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
 
-interface InputProps extends React.ComponentProps<"input"> {
-  icon?: React.ReactNode;
-}
+interface InputProps extends React.ComponentProps<"input"> {}
 
-export function Input({ icon, ...props }: InputProps) {
-  const [isFocused, setIsFocused] = useState(false);
+export function Input({ type, className, ...props }: InputProps) {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
-  function handleOnFocus() {
-    setIsFocused(true);
-  }
-
-  function handleOnBlur() {
-    setIsFocused(false);
-  }
-
-  function togglePasswordVisibility() {
-    setIsPasswordVisible((value) => !value);
-  }
+  const togglePasswordVisibility = () => {
+    setIsPasswordVisible((visibility) => !visibility);
+  };
 
   return (
-    <div className="relative flex w-full items-center justify-center">
-      {Boolean(icon) && (
-        <label
-          className={cn(
-            "absolute left-3 flex size-4.5 items-center justify-center",
-            isFocused && "text-primary",
-          )}
-          htmlFor={props.id}
-        >
-          {icon}
-        </label>
-      )}
-
+    <div className={cn("relative flex w-full items-center justify-center", className)}>
       <ShadcnInput
         {...props}
-        className={cn("h-10 w-full text-sm", icon && "pl-10", props.className)}
-        onBlur={handleOnBlur}
-        onFocus={handleOnFocus}
-        type={
-          props.type === "password"
-            ? isPasswordVisible
-              ? "text"
-              : "password"
-            : props.type
-        }
+        className={cn(
+          "w-full",
+          type === "number" &&
+            "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
+        )}
+        type={type === "password" ? (isPasswordVisible ? "text" : "password") : type}
       />
 
-      {props.type === "password" && (
+      {type === "password" && (
         <Button
           className="absolute right-3 flex items-center justify-center p-0"
           onClick={togglePasswordVisibility}
           type="button"
           variant="ghost"
         >
-          {isPasswordVisible ? (
-            <EyeOffIcon className="size-4.5" />
-          ) : (
-            <EyeIcon className="size-4.5" />
-          )}
+          {isPasswordVisible ? <EyeOffIcon className="size-4.5" /> : <EyeIcon className="size-4.5" />}
         </Button>
       )}
     </div>
