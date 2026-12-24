@@ -8,11 +8,11 @@ export type OnboardingContextData = {
   currentStep: OnboardingStep;
   previousStep: OnboardingStep | null;
   nextStep: OnboardingStep | null;
+  steps: OnboardingStep[];
   goToNextStep: () => void;
   backToPreviousStep: () => void;
   goTo: (stepId: number) => void;
   markCurrentStepAsComplete: () => void;
-  markStepAsIncomplete: (stepIndex: number) => void;
 };
 
 export const OnboardingContext = createContext<OnboardingContextData>({} as OnboardingContextData);
@@ -22,67 +22,41 @@ interface OnboardingContextProviderProps {
 }
 
 export function OnboardingContextProvider({ children }: OnboardingContextProviderProps) {
-  const [currentStep, setCurrentStep] = useState<OnboardingStep>(ONBOARDING_STEPS[0]);
-  const [previousStep, setPreviousStep] = useState<OnboardingStep | null>(null);
-  const [nextStep, setNextStep] = useState<OnboardingStep | null>(ONBOARDING_STEPS[1]);
+  const [steps, setSteps] = useState<OnboardingStep[]>(ONBOARDING_STEPS);
+  const [currentStepIndex, setCurrentStepIndex] = useState(0);
+
+  const currentStep = steps[currentStepIndex];
+  const previousStep = steps[currentStepIndex - 1] ?? null;
+  const nextStep = steps[currentStepIndex + 1] ?? null;
 
   const goToNextStep = () => {
-    if (!nextStep) {
-      return;
+    if (nextStep) {
+      setCurrentStepIndex(currentStepIndex + 1);
     }
-
-    const currentStepIndex = ONBOARDING_STEPS.indexOf(currentStep);
-    const nextStepIndex = ONBOARDING_STEPS.indexOf(nextStep);
-
-    setPreviousStep(ONBOARDING_STEPS[currentStepIndex]);
-    setCurrentStep(ONBOARDING_STEPS[nextStepIndex]);
-    setNextStep(ONBOARDING_STEPS[nextStepIndex + 1]);
   };
 
   const backToPreviousStep = () => {
-    if (!previousStep) {
-      return;
+    if (previousStep) {
+      setSteps((steps) =>
+        steps.map((step) =>
+          step.id === previousStep.id || step.id === currentStep.id ? { ...step, isCompleted: false } : step,
+        ),
+      );
+      setCurrentStepIndex(currentStepIndex - 1);
     }
-
-    if (!nextStep) {
-      const currentStepIndex = ONBOARDING_STEPS.indexOf(currentStep);
-      const previousStepIndex = ONBOARDING_STEPS.indexOf(previousStep);
-
-      setCurrentStep(ONBOARDING_STEPS[previousStepIndex]);
-      setNextStep(ONBOARDING_STEPS[currentStepIndex + 1]);
-      setPreviousStep(ONBOARDING_STEPS[previousStepIndex - 1]);
-
-      return;
-    }
-
-    const currentStepIndex = ONBOARDING_STEPS.indexOf(currentStep);
-    const previousStepIndex = ONBOARDING_STEPS.indexOf(previousStep);
-
-    setCurrentStep(ONBOARDING_STEPS[previousStepIndex]);
-    setNextStep(ONBOARDING_STEPS[currentStepIndex]);
-    setPreviousStep(ONBOARDING_STEPS[previousStepIndex - 1]);
   };
 
   const goTo = (stepId: number) => {
-    const step = ONBOARDING_STEPS.find((step) => step.id === stepId);
+    const stepIndex = steps.findIndex((step) => step.id === stepId);
 
-    if (!step) {
-      return;
+    if (stepIndex !== -1) {
+      setCurrentStepIndex(stepIndex);
     }
-
-    const stepIndex = ONBOARDING_STEPS.indexOf(step);
-
-    setCurrentStep(step);
-    setPreviousStep(ONBOARDING_STEPS[stepIndex - 1]);
-    setNextStep(ONBOARDING_STEPS[stepIndex + 1]);
   };
 
   const markCurrentStepAsComplete = () => {
-    ONBOARDING_STEPS[currentStep.index].isCompleted = true;
-  };
-
-  const markStepAsIncomplete = (stepIndex: number) => {
-    ONBOARDING_STEPS[stepIndex].isCompleted = false;
+    const newSteps = steps.map((step) => (step.id === currentStep.id ? { ...step, isCompleted: true } : step));
+    setSteps(newSteps);
   };
 
   return (
@@ -91,11 +65,11 @@ export function OnboardingContextProvider({ children }: OnboardingContextProvide
         currentStep,
         previousStep,
         nextStep,
+        steps,
         goToNextStep,
         backToPreviousStep,
         goTo,
         markCurrentStepAsComplete,
-        markStepAsIncomplete,
       }}
     >
       {children}

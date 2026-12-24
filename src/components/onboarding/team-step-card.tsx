@@ -8,17 +8,11 @@ import { Button } from "../ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../ui/card";
 
 export function TeamStepCard() {
-  const { backToPreviousStep, goToNextStep, markCurrentStepAsComplete, markStepAsIncomplete, currentStep } =
-    useContext(OnboardingContext);
+  const { backToPreviousStep, goToNextStep, markCurrentStepAsComplete } = useContext(OnboardingContext);
 
   const continueToNextStep = () => {
     markCurrentStepAsComplete();
     goToNextStep();
-  };
-
-  const returnToPreviousStep = () => {
-    markStepAsIncomplete(currentStep.index);
-    backToPreviousStep();
   };
 
   return (
@@ -65,13 +59,7 @@ export function TeamStepCard() {
 
       <CardFooter className="flex w-full items-center justify-between">
         <CardAction>
-          <Button
-            className="font-medium text-sm"
-            onClick={returnToPreviousStep}
-            size="lg"
-            type="button"
-            variant="ghost"
-          >
+          <Button className="font-medium text-sm" onClick={backToPreviousStep} size="lg" type="button" variant="ghost">
             Voltar
           </Button>
         </CardAction>

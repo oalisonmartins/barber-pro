@@ -1,32 +1,76 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import { useContext } from "react";
-import { ONBOARDING_STEPS } from "@/constants/onboarding";
 import { OnboardingContext } from "@/contexts/onboarding";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../ui/collapsible";
+import { cn } from "@/lib/utils";
+import { Button } from "../ui/button";
+import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger } from "../ui/drawer";
 import { OnboardingStepItem } from "./onboarding-step-item";
 
 export function OnboardingStepsItems() {
-  const { currentStep } = useContext(OnboardingContext);
-
+  const { steps, currentStep } = useContext(OnboardingContext);
   const isMobile = useIsMobile();
 
   return isMobile ? (
-    <Collapsible>
-      <CollapsibleTrigger
-        className="w-full"
-        nativeButton
-        render={<OnboardingStepItem isCollapsible step={currentStep} />}
-      />
+    <div className="space-y-1.5">
+      <div className="flex items-center justify-between">
+        <p className="font-medium text-foreground text-sm">
+          Etapa {currentStep.id} de {steps.length}
+        </p>
 
-      <CollapsibleContent>
-        {ONBOARDING_STEPS.filter((step) => step.id !== currentStep.id).map((step) => (
-          <OnboardingStepItem key={step.id} step={step} />
+        <Drawer showSwipeHandle swipeDirection="down">
+          <DrawerTrigger
+            render={
+              <Button
+                className="size-fit p-0 text-primary hover:bg-transparent hover:text-primary/70 dark:hover:bg-transparent"
+                size="lg"
+                variant="ghost"
+              >
+                Ver etapas
+                <ChevronDown className="size-4" />
+              </Button>
+            }
+          />
+
+          <DrawerContent>
+            <DrawerHeader>
+              <DrawerTitle className="font-semibold text-xl">Etapas da configuração</DrawerTitle>
+            </DrawerHeader>
+
+            <div className="p-4">
+              {steps.map((step) => (
+                <OnboardingStepItem key={step.id} step={step} />
+              ))}
+            </div>
+          </DrawerContent>
+        </Drawer>
+      </div>
+
+      <div className="flex items-center gap-2">
+        {steps.map((step) => (
+          <div className={cn("h-1 w-full rounded-full bg-accent", step.isCompleted && "bg-primary")} key={step.id} />
         ))}
-      </CollapsibleContent>
-    </Collapsible>
+      </div>
+    </div>
   ) : (
-    ONBOARDING_STEPS.map((step) => <OnboardingStepItem key={step.id} step={step} />)
+    <>
+      <div className="space-y-2">
+        <p className="font-medium text-foreground text-sm">
+          Etapa <span className="font-mono">{currentStep.id}</span> de <span className="font-mono">{steps.length}</span>
+        </p>
+
+        <div className="flex items-center gap-2">
+          {steps.map((step) => (
+            <div className={cn("h-1 w-full rounded-full bg-accent", step.isCompleted && "bg-primary")} key={step.id} />
+          ))}
+        </div>
+      </div>
+
+      {steps.map((step) => (
+        <OnboardingStepItem key={step.id} step={step} />
+      ))}
+    </>
   );
 }

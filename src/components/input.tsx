@@ -19,11 +19,7 @@ export function Input({ type, className, ...props }: InputProps) {
     <div className={cn("relative flex w-full items-center justify-center", className)}>
       <ShadcnInput
         {...props}
-        className={cn(
-          "w-full",
-          type === "number" &&
-            "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
-        )}
+        className={cn("w-full")}
         type={type === "password" ? (isPasswordVisible ? "text" : "password") : type}
       />
 

@@ -1,6 +1,5 @@
 import { OnboardingStepItemCard } from "@/components/onboarding/onboarding-step-item-card";
 import { OnboardingStepsItems } from "@/components/onboarding/onboarding-steps-items";
-import { OnboardingStepProgress } from "@/components/onboarding/onboarding-steps-progres";
 
 export default function Onboarding() {
   return (
@@ -13,7 +12,6 @@ export default function Onboarding() {
         </header>
 
         <OnboardingStepsItems />
-        <OnboardingStepProgress />
       </div>
 
       <OnboardingStepItemCard />
