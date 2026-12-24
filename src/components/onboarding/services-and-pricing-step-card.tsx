@@ -4,7 +4,7 @@ import { useContext } from "react";
 import { OnboardingContext } from "@/contexts/onboarding";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "../ui/button";
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../ui/card";
+import { CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../ui/card";
 import { NewServiceDialog } from "./new-service-dialog";
 import { NewServiceDrawer } from "./new-service-drawer";
 import { ServicesItemsList } from "./services-items-list";
@@ -19,7 +19,7 @@ export function ServicesAndPricingStepCard() {
   };
 
   return (
-    <Card className="h-fit w-full gap-5">
+    <>
       <CardHeader>
         <CardTitle className="text-xl">Quais serviços você oferece?</CardTitle>
         <CardDescription className="text-sm">Começamos com os mais comuns. Ajuste preço e duração.</CardDescription>
@@ -43,6 +43,6 @@ export function ServicesAndPricingStepCard() {
           </Button>
         </CardAction>
       </CardFooter>
-    </Card>
+    </>
   );
 }

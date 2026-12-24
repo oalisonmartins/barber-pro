@@ -5,7 +5,7 @@ import { useContext } from "react";
 import { OnboardingContext } from "@/contexts/onboarding";
 import { Input } from "../input";
 import { Button } from "../ui/button";
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../ui/card";
+import { CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../ui/card";
 
 export function AppointmentsLinkStepCard() {
   const router = useRouter();
@@ -17,7 +17,7 @@ export function AppointmentsLinkStepCard() {
   };
 
   return (
-    <Card className="h-fit w-full gap-5">
+    <>
       <CardHeader>
         <CardTitle className="text-xl">Compartilhe seu link de agendamento</CardTitle>
         <CardDescription className="text-sm">Coloque na bio do Instagram e no status do WhatsApp.</CardDescription>
@@ -60,6 +60,6 @@ export function AppointmentsLinkStepCard() {
           </Button>
         </CardAction>
       </CardFooter>
-    </Card>
+    </>
   );
 }

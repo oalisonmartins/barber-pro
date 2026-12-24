@@ -4,7 +4,7 @@ import { useContext } from "react";
 import { OnboardingContext } from "@/contexts/onboarding";
 import { Input } from "../input";
 import { Button } from "../ui/button";
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../ui/card";
+import { CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../ui/card";
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
 
 export function BusinessHoursStepCard() {
@@ -16,7 +16,7 @@ export function BusinessHoursStepCard() {
   };
 
   return (
-    <Card className="h-fit w-full gap-5">
+    <>
       <CardHeader>
         <CardTitle className="text-xl">Quando a barbearia abre?</CardTitle>
         <CardDescription className="text-sm">Dá para ajustar dia a dia depois.</CardDescription>
@@ -87,6 +87,6 @@ export function BusinessHoursStepCard() {
           </Button>
         </CardAction>
       </CardFooter>
-    </Card>
+    </>
   );
 }

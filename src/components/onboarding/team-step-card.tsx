@@ -5,7 +5,7 @@ import { OnboardingContext } from "@/contexts/onboarding";
 import { Input } from "../input";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../ui/card";
+import { CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../ui/card";
 
 export function TeamStepCard() {
   const { backToPreviousStep, goToNextStep, markCurrentStepAsComplete } = useContext(OnboardingContext);
@@ -16,7 +16,7 @@ export function TeamStepCard() {
   };
 
   return (
-    <Card className="h-fit w-full gap-5">
+    <>
       <CardHeader>
         <CardTitle className="text-xl">Quem atende com você?</CardTitle>
         <CardDescription className="text-sm">
@@ -70,6 +70,6 @@ export function TeamStepCard() {
           </Button>
         </CardAction>
       </CardFooter>
-    </Card>
+    </>
   );
 }
