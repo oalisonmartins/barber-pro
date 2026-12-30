@@ -2,7 +2,7 @@
 
 import { ArrowDown, ArrowUp, Calendar, CornerDownLeft, Scissors, Search, UserRoundPlus } from "lucide-react";
 import { useState } from "react";
-import { appRoutes } from "./app-sidebar";
+import { APP_ROUTES } from "@/constants/app-routes";
 import { Button } from "./ui/button";
 import {
   Command,
@@ -66,24 +66,32 @@ export function SidebarSearchButton() {
             <CommandSeparator />
 
             <CommandGroup heading="Páginas">
-              {appRoutes.main.map((route) => (
-                <CommandItem key={route.href}>
-                  <route.icon className="size-4" />
-                  {route.label}
-                </CommandItem>
-              ))}
-              {appRoutes.management.map((route) => (
-                <CommandItem key={route.href}>
-                  <route.icon className="size-4" />
-                  {route.label}
-                </CommandItem>
-              ))}
-              {appRoutes.account.map((route) => (
-                <CommandItem key={route.href}>
-                  <route.icon className="size-4" />
-                  {route.label}
-                </CommandItem>
-              ))}
+              <CommandGroup heading="Principal">
+                {APP_ROUTES.main.map((route) => (
+                  <CommandItem key={route.href}>
+                    <route.icon className="size-4" />
+                    {route.label}
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+
+              <CommandGroup heading="Gestão">
+                {APP_ROUTES.management.map((route) => (
+                  <CommandItem key={route.href}>
+                    <route.icon className="size-4" />
+                    {route.label}
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+
+              <CommandGroup heading="Conta">
+                {APP_ROUTES.account.map((route) => (
+                  <CommandItem key={route.href}>
+                    <route.icon className="size-4" />
+                    {route.label}
+                  </CommandItem>
+                ))}
+              </CommandGroup>
             </CommandGroup>
           </CommandList>
 

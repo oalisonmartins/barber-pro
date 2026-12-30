@@ -1,6 +1,6 @@
 export default function Dashboard() {
   return (
-    <div className="bg-red-500">
+    <div>
       <h1>Dashboard page</h1>
     </div>
   );

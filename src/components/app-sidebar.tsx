@@ -1,16 +1,6 @@
 "use client";
 
-import {
-  Calendar,
-  ChevronRight,
-  LayoutDashboard,
-  Repeat2,
-  Scissors,
-  Settings,
-  User,
-  Users,
-  Wallet,
-} from "lucide-react";
+import { ChevronRight, Scissors } from "lucide-react";
 import { SidebarSearchButton } from "@/components/sidebar-search-button";
 import {
   Sidebar,
@@ -24,60 +14,12 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { APP_ROUTES } from "@/constants/app-routes";
 import { SidebarItemButton } from "./sidebar-item-button";
-
-export const appRoutes = {
-  main: [
-    {
-      label: "Visão geral",
-      href: "/dashboard",
-      icon: LayoutDashboard,
-    },
-    {
-      label: "Agendamentos",
-      href: "/appointments",
-      icon: Calendar,
-    },
-    {
-      label: "Clientes",
-      href: "/customers",
-      icon: Users,
-    },
-  ],
-  management: [
-    {
-      label: "Serviços",
-      href: "/services",
-      icon: Scissors,
-    },
-    {
-      label: "Equipe",
-      href: "/team",
-      icon: User,
-    },
-    {
-      label: "Financeiro",
-      href: "/financial",
-      icon: Wallet,
-    },
-    {
-      label: "Clube de assinatura",
-      href: "/subscriptions",
-      icon: Repeat2,
-    },
-  ],
-  account: [
-    {
-      label: "Configurações",
-      href: "/settings",
-      icon: Settings,
-    },
-  ],
-};
 
 export function AppSidebar() {
   return (
-    <Sidebar collapsible="icon">
+    <Sidebar collapsible="icon" variant="inset">
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
@@ -105,12 +47,10 @@ export function AppSidebar() {
           <SidebarGroupLabel>Principal</SidebarGroupLabel>
 
           <SidebarGroupContent>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                {appRoutes.main.map((route) => (
-                  <SidebarItemButton href={route.href} icon={route.icon} key={route.href} label={route.label} />
-                ))}
-              </SidebarMenuItem>
+            <SidebarMenu className="space-y-1.5">
+              {APP_ROUTES.main.map((route) => (
+                <SidebarItemButton href={route.href} icon={route.icon} key={route.href} label={route.label} />
+              ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
@@ -119,12 +59,10 @@ export function AppSidebar() {
           <SidebarGroupLabel>Gestão</SidebarGroupLabel>
 
           <SidebarGroupContent>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                {appRoutes.management.map((route) => (
-                  <SidebarItemButton href={route.href} icon={route.icon} key={route.href} label={route.label} />
-                ))}
-              </SidebarMenuItem>
+            <SidebarMenu className="space-y-1.5">
+              {APP_ROUTES.management.map((route) => (
+                <SidebarItemButton href={route.href} icon={route.icon} key={route.href} label={route.label} />
+              ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
@@ -133,12 +71,10 @@ export function AppSidebar() {
           <SidebarGroupLabel>Conta</SidebarGroupLabel>
 
           <SidebarGroupContent>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                {appRoutes.account.map((route) => (
-                  <SidebarItemButton href={route.href} icon={route.icon} key={route.href} label={route.label} />
-                ))}
-              </SidebarMenuItem>
+            <SidebarMenu className="space-y-1.5">
+              {APP_ROUTES.account.map((route) => (
+                <SidebarItemButton href={route.href} icon={route.icon} key={route.href} label={route.label} />
+              ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
