@@ -11,9 +11,9 @@ export function AppointmentsLinkStepCard() {
   const router = useRouter();
   const { backToPreviousStep, markCurrentStepAsComplete } = useContext(OnboardingContext);
 
-  const goToPanel = () => {
+  const goToOverview = () => {
     markCurrentStepAsComplete();
-    router.replace("/panel");
+    router.replace("/overview");
   };
 
   return (
@@ -55,7 +55,7 @@ export function AppointmentsLinkStepCard() {
         </CardAction>
 
         <CardAction>
-          <Button className="font-medium text-sm" onClick={goToPanel} size="lg" type="button">
+          <Button className="font-medium text-sm" onClick={goToOverview} size="lg" type="button">
             Ir para o painel
           </Button>
         </CardAction>
