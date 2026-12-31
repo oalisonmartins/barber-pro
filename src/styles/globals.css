@@ -156,6 +156,8 @@
 
 @layer base {
   * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-400) transparent;
     @apply border-border outline-ring/50;
   }
   body {
